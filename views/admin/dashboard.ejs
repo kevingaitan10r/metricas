@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Administrador</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    /* Adaptado al tema oscuro (usa variables definidas en /public/style.css) */
+    .stat-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .stat-box {
+      flex: 1 1 30%;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(3,6,12,0.6);
+      cursor: pointer;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color: inherit;
+      transition: transform 0.18s ease, background 0.25s ease, box-shadow 0.18s ease;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .stat-box:hover {
+      transform: scale(1.03);
+      background: linear-gradient(90deg, rgba(106,208,255,0.04), rgba(124,245,159,0.02));
+      box-shadow: 0 14px 40px rgba(3,6,12,0.7);
+    }
+    .stat-box h3 {
+      margin-bottom: 0.5rem;
+      color: var(--accent-2);
+      font-family: "Orbitron", monospace;
+    }
+    .stat-box ul { margin:0; padding-left:1rem; color: #e6f0ff; }
+    .stat-box p { color: #dcefff; margin:6px 0; }
+    .low-stock li {
+      color: var(--danger);
+      font-weight:700;
+    }
+    @media (max-width:800px){
+      .stat-box{flex:1 1 100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="btn-container">
+        <a href="/admin/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/admin/inventory" class="nav-btn">Inventario</a>
+        <a href="/admin/invoices" class="nav-btn">Facturas</a>
+        <a href="/admin/users" class="nav-btn">Usuarios</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Bienvenido al Dashboard de Administrador</h1>
+
+    <!-- Paneles principales -->
+    <section class="module">
+      <h2>Resumen General</h2>
+      <div class="stat-panel">
+
+        <!-- Panel de Inventario -->
+        <div class="stat-box" onclick="location.href='/admin/inventory'">
+          <h3>Inventario</h3>
+          <ul>
+            <% inventoryStats.slice(0, 3).forEach(item => { %>
+              <li><strong><%= item.name %>:</strong> <%= item.stock %> unidades</li>
+            <% }) %>
+          </ul>
+          <% if (inventoryStats.length > 3) { %>
+            <p>...y más (<%= inventoryStats.length %> productos)</p>
+          <% } %>
+        </div>
+
+        <!-- Panel de Facturas -->
+        <div class="stat-box" onclick="location.href='/admin/invoices'">
+          <h3>Facturación</h3>
+          <p><strong>Total facturado:</strong> $<%= invoiceStats.total_sales.toFixed(2) %></p>
+          <p><strong>Facturas emitidas:</strong> <%= invoiceStats.total_invoices %></p>
+        </div>
+
+        <!-- Panel de Usuarios -->
+        <div class="stat-box" onclick="location.href='/admin/users'">
+          <h3>Usuarios</h3>
+          <p><strong>Total registrados:</strong> <%= userStats.total_users %></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alertas de bajo stock -->
+    <section class="module">
+      <h2>Productos con Bajo Stock</h2>
+      <% const lowStock = inventoryStats.filter(item => item.stock < 5); %>
+      <% if (lowStock.length > 0) { %>
+        <ul class="low-stock">
+          <% lowStock.forEach(item => { %>
+            <li><strong><%= item.name %>:</strong> solo <%= item.stock %> unidades</li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>Todos los productos tienen stock suficiente.</p>
+      <% } %>
+    </section>
+
+    <!-- Botón de salir -->
+    <section class="module">
+      <form action="/logout" method="POST">
+        <button type="submit" class="logout-btn">Salir</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ERP juegos de mesa. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

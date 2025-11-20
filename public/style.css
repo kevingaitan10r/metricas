@@ -1,0 +1,117 @@
+/* Estilo tema "Juegos" - reemplaza /style.css existente */
+/* Tip: si no carga la fuente, abre la página y verifica conexión a Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --bg-1: #0b1020;
+  --bg-2: #0f1b2b;
+  --panel: rgba(255,255,255,0.03);
+  --accent-1: #7cf59f;
+  --accent-2: #6ad0ff;
+  --muted: #9aa7bb;
+  --glass: rgba(255,255,255,0.03);
+  --danger: #ff5c7c;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(106,208,255,0.06), transparent),
+              linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color:#e6f0ff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-bottom:48px;
+}
+
+/* Header / Nav */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(10,14,26,0.55), rgba(10,14,26,0.35));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+nav{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{
+  display:flex;align-items:center;gap:12px;color:var(--accent-2);font-weight:700;font-family:Orbitron, monospace;
+  text-decoration:none;font-size:1.05rem;
+}
+.logo .badge{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));padding:6px 10px;border-radius:8px;color:#02111a;font-weight:700}
+
+/* Nav buttons */
+.btn-container{display:flex;gap:10px;flex-wrap:wrap}
+.nav-btn{
+  display:inline-block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);
+  background:transparent;border:1px solid transparent;transition:all .18s ease;font-weight:600;
+}
+.nav-btn:hover{color:#fff;transform:translateY(-2px);text-shadow:0 4px 18px rgba(106,208,255,0.06)}
+.nav-btn.active, .nav-btn:focus{color:#012; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); box-shadow:0 6px 22px rgba(106,208,255,0.08)}
+
+/* Layout */
+main{max-width:1100px;margin:26px auto;padding:0 20px}
+h1{font-family:Orbitron, monospace;color:var(--accent-2);margin-bottom:8px}
+.module{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  border-radius:14px;padding:18px;margin:16px 0;border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 30px rgba(3,6,12,0.6);
+}
+
+/* Forms */
+form{display:block}
+input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="url"], select{
+  background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;color:#eaf6ff;
+  outline:none;width:100%;transition:all .12s ease;margin-bottom:8px;
+}
+input:focus, select:focus{border-color:var(--accent-2);box-shadow:0 6px 24px rgba(106,208,255,0.06)}
+.form-row{display:flex;gap:10px}
+.form-row input{flex:1}
+
+/* Buttons */
+button, .btn-primary, .btn-secondary, .btn-danger, .logout-btn{
+  cursor:pointer;border:0;padding:10px 14px;border-radius:10px;font-weight:700;
+}
+.btn-primary{
+  background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#02111a;box-shadow:0 8px 30px rgba(124,245,159,0.08);
+}
+.btn-secondary{
+  background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); color:var(--muted); border:1px solid rgba(255,255,255,0.03);
+}
+.btn-danger{background:linear-gradient(90deg,var(--danger),#ff8aa6);color:#100;}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin-top:8px}
+thead th{background:linear-gradient(90deg, rgba(106,208,255,0.06), rgba(124,245,159,0.03));text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);color:var(--muted);font-weight:700}
+tbody td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.02);vertical-align:middle}
+tbody tr:hover td{background:linear-gradient(90deg, rgba(106,208,255,0.01), rgba(124,245,159,0.01));}
+
+/* Cards for inventory (employee) */
+.cards-container{display:flex;flex-wrap:wrap;gap:14px}
+.card{
+  flex:1 1 220px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);text-align:center;
+  box-shadow:0 10px 30px rgba(3,6,12,0.6);
+}
+.card img{max-width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+.card h4{margin:6px 0;font-family:Orbitron, monospace;color:var(--accent-2)}
+
+/* Error / alert */
+.error-message, .alert-error{background:rgba(255,92,124,0.08);color:var(--danger);padding:8px;border-radius:8px;border:1px solid rgba(255,92,124,0.12);margin-bottom:10px}
+
+/* Footer */
+footer{max-width:1100px;margin:24px auto;padding:12px 20px;color:var(--muted);text-align:center;font-size:0.9rem}
+
+/* Small screens */
+@media (max-width:800px){
+  .form-row{flex-direction:column}
+  nav{padding:12px}
+  .btn-container{gap:8px}
+  .cards-container{justify-content:center}
+}
+
+/* Small UI niceties */
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+a{color:inherit}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="btn-container">
+        <a href="/admin/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/admin/inventory" class="nav-btn">Inventario</a>
+        <a href="/admin/invoices" class="nav-btn">Facturas</a>
+        <a href="/admin/users" class="nav-btn">Usuarios</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Usuarios</h1>
+
+    <!-- Mensajes de error -->
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-message"><%= error %></div>
+    <% } %>    
+
+    <!-- Formulario para registrar nuevo usuario -->
+    <section class="module">
+      <h2>Registrar Nuevo Usuario</h2>
+      <form action="/admin/register" method="POST" onsubmit="return validarRegistro()">
+        <input type="text" id="username" name="username" placeholder="Nombre de usuario" required>
+        <input type="password" id="password" name="password" placeholder="Contraseña" required minlength="6">
+        <select name="role" required>
+          <option value="">Seleccione un rol</option>
+          <option value="admin">Administrador</option>
+          <option value="employee">Empleado</option>
+        </select>
+        <button type="submit" class="btn-primary">Registrar</button>
+      </form>
+    </section>
+
+    <!-- Tabla de usuarios con formularios de edición -->
+    <section class="module">
+      <h2>Lista de Usuarios</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre de Usuario</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(user => { %>
+            <tr>
+              <td><%= user.id %></td>
+
+              <td>
+                <form action="/admin/users/edit/<%= user.id %>" method="POST" onsubmit="return validarEdicion(this)">
+                  <input type="text" name="username" value="<%= user.username %>" required>
+              </td>
+
+              <td>
+                  <select name="role" required>
+                    <option value="admin" <%= user.role === 'admin' ? 'selected' : '' %>>Administrador</option>
+                    <option value="employee" <%= user.role === 'employee' ? 'selected' : '' %>>Empleado</option>
+                  </select>
+              </td>
+
+              <td>
+                  <button type="submit" class="btn-secondary">Guardar</button>
+                </form>
+
+                <form action="/admin/users/delete/<%= user.id %>" method="POST" onsubmit="return confirm('¿Estás seguro de eliminar este usuario?')" style="display:inline;">
+                  <button type="submit" class="btn-secondary">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>        
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ERP Juegos de mesa. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // Validación de formulario de registro
+    function validarRegistro() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      if (username === '' || password.length < 6) {
+        alert('Por favor ingrese un nombre de usuario y una contraseña válida (mínimo 6 caracteres).');
+        return false;
+      }
+      return true;
+    }
+
+    // Validación de formulario de edición
+    function validarEdicion(form) {
+      const username = form.querySelector('input[name="username"]').value.trim();
+      if (username === '') {
+        alert('El nombre de usuario no puede estar vacío.');
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>

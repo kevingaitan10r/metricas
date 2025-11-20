@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Empleado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="btn-container">
+        <a href="/employee/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/employee/sales" class="nav-btn">Ventas</a>
+        <a href="/employee/clients" class="nav-btn">Clientes</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Bienvenido al Dashboard de Empleado</h1>
+
+    <!-- Sección de inventario en formato de tarjetas -->
+    <section class="module">
+      <h2>Inventario Actual</h2>
+      <div class="cards-container">
+        <% inventoryItems.forEach(item => { %>
+          <div class="card">
+            <img src="<%= item.img %>" alt="Imagen de <%= item.name %>">
+            <h4><%= item.name %></h4>
+            <p>Stock: <strong><%= item.stock %></strong> unidades</p>
+            <p>Precio: <strong>$<%= item.price %></strong></p>
+          </div>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- Botón de salir en formato módulo -->
+    <section class="module">
+      <form action="/logout" method="POST">
+        <button type="submit" class="logout-btn">Salir</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ERP Juegos de meza - Empleado</p>
+  </footer>
+</body>
+</html>
+

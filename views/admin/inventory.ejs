@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    input:invalid {
+      border: 1px solid red;
+    }
+    input:valid {
+      border: 1px solid green;
+    }
+    form input {
+      margin-bottom: 0.5rem;
+      padding: 0.4rem;
+      width: 100%;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .form-row input {
+      flex: 1 1 150px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="btn-container">
+        <a href="/admin/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/admin/inventory" class="nav-btn">Inventario</a>
+        <a href="/admin/invoices" class="nav-btn">Facturas</a>
+        <a href="/admin/users" class="nav-btn">Usuarios</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Inventario</h1>
+
+    <!-- Formulario de agregar producto -->
+    <section class="module">
+      <h2>Agregar Juego de Mesa</h2>
+      <form id="addProductForm" action="/admin/inventory/add" method="POST" onsubmit="return validateAddForm()">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Título del juego" required minlength="2">
+          <input type="text" name="category" placeholder="Género (e.g. Euro, Party)" >
+        </div>
+
+        <div class="form-row">
+          <input type="number" name="min_players" placeholder="Jugadores min" min="1">
+          <input type="number" name="max_players" placeholder="Jugadores max" min="1">
+        </div>
+
+        <div class="form-row">
+          <input type="text" name="duration" placeholder="Duración (e.g. 30-60 min)">
+          <input type="text" name="age" placeholder="Edad recomendada (e.g. 12+)">
+        </div>
+
+        <div class="form-row">
+          <input type="number" name="stock" placeholder="Stock" min="0" value="0">
+          <input type="number" step="0.01" name="price" placeholder="Precio (USD)">
+        </div>
+
+        <div class="form-row">
+          <input type="url" name="img" placeholder="URL imagen (opcional)">
+        </div>
+
+        <button type="submit" class="btn-primary">Agregar Juego</button>
+      </form>
+    </section>
+
+    <!-- Sección de listado de productos -->
+    <section class="module">
+      <h2>Lista de Juegos</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Imagen</th>
+            <th>Título</th>
+            <th>Género</th>
+            <th>Jugadores</th>
+            <th>Duración</th>
+            <th>Edad</th>
+            <th>Stock</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (typeof inventoryItems !== 'undefined' && inventoryItems.length > 0) { %>
+            <% inventoryItems.forEach(item => { %>
+              <tr>
+                <td>
+                  <% if (item.img) { %>
+                    <img src="<%= item.img %>" alt="img" style="height:48px;border-radius:6px">
+                  <% } else { %>
+                    —
+                  <% } %>
+                </td>
+                <td><%= item.name %></td>
+                <td><%= item.category || '—' %></td>
+                <td><%= (item.min_players ? item.min_players : '—') %><% if (item.max_players) { %> - <%= item.max_players %><% } %></td>
+                <td><%= item.duration || '—' %></td>
+                <td><%= item.age || '—' %></td>
+                <td><%= typeof item.stock === 'number' ? item.stock : '—' %></td>
+                <td><%= item.price ? ('$' + Number(item.price).toFixed(2)) : '—' %></td>
+                <td>
+                  <form action="/admin/inventory/edit/<%= item.id %>" method="POST" style="display:inline">
+                    <button class="btn-secondary" type="submit">Editar</button>
+                  </form>
+                  <form action="/admin/inventory/delete/<%= item.id %>" method="POST" style="display:inline" onsubmit="return confirm('¿Eliminar este juego?')">
+                    <button class="btn-danger" type="submit">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="9">No hay juegos registrados aún.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ERP Juegos de mesa. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    function validateAddForm() {
+      const form = document.getElementById('addProductForm');
+      return form.checkValidity();
+    }
+
+    function validateEditForm(form) {
+      return form.checkValidity();
+    }
+  </script>
+</body>
+</html>

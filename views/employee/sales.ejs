@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ventas - Empleado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="btn-container">
+        <a href="/employee/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/employee/sales" class="nav-btn">Ventas</a>
+        <a href="/employee/clients" class="nav-btn">Clientes</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Registrar Venta</h1>
+
+    <!-- Formulario de ventas en módulo -->
+    <section class="module">
+      <form action="/employee/sales" method="POST" id="sales-form">
+        <label for="client">Cliente:</label>
+        <select name="client_id" id="client" required>
+          <% clients.forEach(client => { %>
+            <option value="<%= client.id %>"><%= client.name %></option>
+          <% }) %>
+        </select>
+
+        <!-- Contenedor de productos -->
+        <div id="product-container">
+          <div class="product-row">
+            <label>Producto:</label>
+            <select name="product_id[]" required>
+              <% inventory.forEach(product => { %>
+                <option value="<%= product.id %>"><%= product.name %> ($<%= product.price %>)</option>
+              <% }) %>
+            </select>
+
+            <label>Cantidad:</label>
+            <input type="number" name="quantity[]" min="1" required>
+
+            <button type="button" class="remove-btn" onclick="removeRow(this)">❌</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="addProductRow()">➕ Agregar otro producto</button>
+        <br><br>
+        <button type="submit" class="btn-primary">Registrar Venta</button>
+      </form>
+    </section>
+
+    <!-- Sección de tabla de ventas -->
+    <section class="module">
+      <h2>Ventas Registradas</h2>
+
+      <% if (salesData.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Precio Unitario</th>
+              <th>Cantidad</th>
+              <th>Total</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% salesData.forEach(sale => { %>
+              <tr>
+                <td><%= sale.id %></td>
+                <td><%= sale.product_name %></td>
+                <td>$<%= sale.unit_price.toFixed(2) %></td>
+                <td><%= sale.quantity %></td>
+                <td>$<%= sale.total_price.toFixed(2) %></td>
+                <%
+                  const fechaVenta = new Date(sale.sale_date);
+                  const fechaFormateada = fechaVenta.toLocaleString('es-CO', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  });
+                %>
+                <td><%= fechaFormateada %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No hay ventas registradas aún.</p>
+      <% } %>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ERP Juegos de mesa - Empleado</p>
+  </footer>
+
+  <script>
+    function addProductRow() {
+      const container = document.getElementById('product-container');
+      const firstRow = container.querySelector('.product-row');
+      const newRow = firstRow.cloneNode(true);
+      newRow.querySelector('select').selectedIndex = 0;
+      newRow.querySelector('input').value = '';
+      container.appendChild(newRow);
+    }
+
+    function removeRow(button) {
+      const container = document.getElementById('product-container');
+      const rows = container.querySelectorAll('.product-row');
+      if (rows.length > 1) {
+        button.parentElement.remove();
+      }
+    }
+  </script>
+</body>
+</html>

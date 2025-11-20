@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clientes - Empleado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="btn-container">
+        <a href="/employee/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/employee/sales" class="nav-btn">Ventas</a>
+        <a href="/employee/clients" class="nav-btn active">Clientes</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Clientes Registrados</h1>
+
+    <% if (error) { %>
+      <div class="alert-error">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <!-- Tabla de clientes -->
+    <section class="module">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% clients.forEach(client => { %>
+            <tr>
+              <td><%= client.name %></td>
+              <td><%= client.email %></td>
+              <td><%= client.phone %></td>
+              <td>
+                <!-- Editar cliente -->
+                <form action="/employee/clients/edit/<%= client.id %>" method="GET" style="display:inline;">
+                  <button type="submit" class="btn-secondary">Editar</button>
+                </form>
+
+                <!-- Eliminar cliente -->
+                <form action="/employee/clients/delete/<%= client.id %>" method="POST" style="display:inline;" onsubmit="return confirm('¿Estás seguro de eliminar este cliente?')">
+                  <button type="submit" class="btn-danger">Eliminar</button>
+                </form>                  
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+    
+    <!-- Formulario para registrar nuevo cliente -->
+    <% if (!editClient) { %>
+      <section class="module">
+        <h2>Registrar Nuevo Cliente</h2>
+        <form action="/employee/clients" method="POST" onsubmit="return validateForm()">
+          <label for="name">Nombre:</label>
+          <input type="text" name="name" id="name" required>
+
+          <label for="email">Email:</label>
+          <input type="email" name="email" id="email" required>
+
+          <label for="phone">Teléfono:</label>
+          <input type="text" name="phone" id="phone" required>
+
+          <button type="submit" class="btn-primary">Registrar</button>
+        </form>
+        <div id="error-message" class="error-message" style="display:none;"></div>
+      </section>
+    <% } %>
+
+    <!-- Formulario de edición -->
+    <% if (editClient) { %>
+      <section class="module">
+        <h2>Editar Cliente</h2>
+        <form action="/employee/clients/edit/<%= editClient.id %>" method="POST" onsubmit="return validateForm(true)">
+          <label for="edit-name">Nombre:</label>
+          <input type="text" name="name" id="edit-name" value="<%= editClient.name %>" required>
+
+          <label for="edit-email">Email:</label>
+          <input type="email" name="email" id="edit-email" value="<%= editClient.email %>" required>
+
+          <label for="edit-phone">Teléfono:</label>
+          <input type="text" name="phone" id="edit-phone" value="<%= editClient.phone %>" required>
+
+          <button type="submit" class="btn-primary">Actualizar</button>
+        </form>
+        <div id="error-message" class="error-message" style="display:none;"></div>
+      </section>
+    <% } %>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ERP Juegos de mesa - Empleado</p>
+  </footer>
+
+  <script>
+    function validateForm(isEdit = false) {
+      const prefix = isEdit ? 'edit-' : '';
+      const name = document.getElementById(prefix + 'name');
+      const email = document.getElementById(prefix + 'email');
+      const phone = document.getElementById(prefix + 'phone');
+      const errorMessage = document.getElementById('error-message');
+
+      // Validación de campos vacíos
+      if (!name.value || !email.value || !phone.value) {
+        errorMessage.style.display = 'block';
+        errorMessage.textContent = 'Por favor, completa todos los campos.';
+        return false;
+      }
+
+      // Validación del formato del teléfono
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phonePattern.test(phone.value)) {
+        errorMessage.style.display = 'block';
+        errorMessage.textContent = 'Por favor, ingresa un número de teléfono válido (10 dígitos).';
+        return false;
+      }
+
+      // Validación del formato del email
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailPattern.test(email.value)) {
+        errorMessage.style.display = 'block';
+        errorMessage.textContent = 'Por favor, ingresa un correo electrónico válido.';
+        return false;
+      }
+
+      errorMessage.style.display = 'none';
+      return true;
+    }
+
+    // Mostrar alerta emergente si hay error del servidor (pasado por query string)
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get('error');
+    if (error) {
+      alert(error); // Aparece como alerta emergente tipo confirm
+    }
+  </script>
+</body>
+</html>
